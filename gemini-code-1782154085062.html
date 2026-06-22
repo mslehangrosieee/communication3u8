@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Kiểm Tra Tương Tác - Ms Lê Hằng English</title>
+    <!-- Thêm font chữ thân thiện giống Duolingo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #8854C0;
+            --secondary-color: #FDCB6E;
+            --accent-color: #00C9A7;
+            --correct-color: #00D26A;
+            --wrong-color: #FF4757;
+            --text-dark: #2D3436;
+            --card-bg: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Nunito', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            color: var(--text-dark);
+            position: relative;
+            overflow-x: hidden;
+            /* Tạo dải nền loang Gradient di chuyển linh hoạt sống động */
+            background: linear-gradient(-45deg, #8854C0, #FDCB6E, #00C9A7, #E8505B);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        /* Hiệu ứng di chuyển dải màu nền loang mượt mà */
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Lớp phủ họa tiết vui nhộn lơ lửng trên nền loang sử dụng SVG linh hoạt */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: 0;
+            opacity: 0.15;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M9 15c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3zm90 45c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3zM9 90c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3zm90-45c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3zM30 15c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3zm0 90c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3zm30-45c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3zm45-30c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3zm0 60c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z' fill='%23ffffff' fill-opacity='1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+            animation: floatingPattern 30s linear infinite;
+            mix-blend-mode: overlay;
+        }
+
+        @keyframes floatingPattern {
+            from { background-position: 0 0; }
+            to { background-position: 500px 500px; }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            z-index: 1;
+            padding-bottom: 50px;
+        }
+
+        header {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px 25px;
+            border-radius: 20px;
+            box-shadow: 0 8px 0 rgba(0, 0, 0, 0.1);
+            margin-bottom: 25px;
+            border: 3px solid var(--primary-color);
+        }
+
+        h1 {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            font-weight: 900;
+        }
+
+        .alert-box {
+            background-color: #FFF9E6;
+            border: 3px solid #FFE082;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 6px 0 #FFE082;
+            text-align: center;
+        }
+
+        .alert-title {
+            color: #D4AF37;
+            font-weight: 900;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .alert-content {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #5D4037;
+            line-height: 1.5;
+        }
+
+        .scroll-tip {
+            display: inline-block;
+            margin-top: 8px;
+            font-style: italic;
+            color: #E67E22;
+            font-weight: 900;
+        }
+
+        .exercise-title {
+            background: #FF7675;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 12px;
+            margin: 25px 0 15px 0;
+            font-weight: 900;
+            font-size: 1.1rem;
+            box-shadow: 0 5px 0 #D63031;
+            display: inline-block;
+        }
+
+        /* Định dạng thẻ bài Card nổi bật */
+        .question-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 0 rgba(0, 0, 0, 0.15);
+            border: 4px solid #E0E0E0;
+            position: relative;
+            transition: transform 0.2s;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            color: #2D3436;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        @media (min-width: 600px) {
+            .options-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* Nút chọn hiệu ứng 3D siêu nổi */
+        .option-btn {
+            background: #FFFFFF;
+            border: 3px solid #E0E0E0;
+            border-radius: 18px;
+            padding: 15px 20px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            text-align: left;
+            cursor: pointer;
+            outline: none;
+            box-shadow: 0 6px 0 #E0E0E0;
+            transition: all 0.15s ease;
+            position: relative;
+            top: 0;
+            color: #4A4A4A;
+        }
+
+        .option-btn:hover:not(.disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 0 #CCCC;
+            border-color: #B2BEC3;
+        }
+
+        .option-btn:active:not(.disabled) {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #CCCC;
+        }
+
+        /* Trạng thái đúng sai */
+        .option-btn.correct {
+            background-color: var(--correct-color) !important;
+            border-color: #00B359 !important;
+            box-shadow: 0 6px 0 #00994C !important;
+            color: white !important;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .option-btn.wrong {
+            background-color: var(--wrong-color) !important;
+            border-color: #E03A49 !important;
+            box-shadow: 0 6px 0 #C0323F !important;
+            color: white !important;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .option-btn.disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+        
+        .option-btn.correct.disabled, .option-btn.wrong.disabled {
+            opacity: 1;
+        }
+
+        /* Khung Giải Thích Siêu Chi Tiết */
+        .explanation-box {
+            margin-top: 20px;
+            background: #F0F3F4;
+            border-left: 6px solid var(--primary-color);
+            border-radius: 12px;
+            padding: 18px;
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .explanation-box h4 {
+            color: var(--primary-color);
+            font-weight: 900;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .explanation-content {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .explanation-content p {
+            margin-bottom: 8px;
+        }
+
+        .explanation-content strong {
+            color: #2C3E50;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hiệu ứng Rung lắc (Shake) khi trả lời sai */
+        .shake {
+            animation: shakeAnim 0.5s ease-in-out;
+        }
+
+        @keyframes shakeAnim {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-8px); }
+            20%, 40%, 60%, 80% { transform: translateX(8px); }
+        }
+
+        /* Thẻ hội thoại đặc thù bài 17 */
+        .conversation-container {
+            background: #F8F9FA;
+            border: 2px dashed #B2BEC3;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .dialogue-line {
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        .dialogue-line strong {
+            color: var(--primary-color);
+        }
+
+        /* Nút Nộp Bài Cuối Trang */
+        .submit-container {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .btn-submit {
+            background: #FF5252;
+            color: white;
+            border: none;
+            padding: 18px 45px;
+            font-size: 1.3rem;
+            font-weight: 900;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 8px 0 #C62828;
+            transition: all 0.1s ease;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 0 #C62828;
+        }
+
+        .btn-submit:active {
+            transform: translateY(6px);
+            box-shadow: 0 2px 0 #C62828;
+        }
+
+        /* Popup Kết Quả Điểm Số */
+        .popup-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            padding: 20px;
+        }
+
+        .popup-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .popup-card {
+            background: white;
+            border-radius: 30px;
+            padding: 35px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 15px 0 rgba(0,0,0,0.2);
+            border: 5px solid var(--accent-color);
+            transform: scale(0.7);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .popup-overlay.active .popup-card {
+            transform: scale(1);
+        }
+
+        .popup-title {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .popup-score {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--correct-color);
+            margin-bottom: 20px;
+        }
+
+        .popup-feedback {
+            font-size: 1.1rem;
+            font-weight: 700;
+            line-height: 1.6;
+            color: #4A4A4A;
+            margin-bottom: 25px;
+        }
+
+        .btn-close-popup {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 15px;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #00A387;
+        }
+
+        /* Canvas cho hiệu ứng pháo hoa giấy Confetti */
+        #confetti-canvas {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="container">
+        <header>
+            <h1>Giáo viên tạo: Ms Lê Hằng English</h1>
+        </header>
+
+        <div class="alert-box">
+            <div class="alert-title">⚠️ LỜI NHẮC CỰC KỲ QUAN TRỌNG ⚠️</div>
+            <div class="alert-content">
+                Chỉ có đọc kỹ giải thích ngay sau mỗi câu, sau đó ghi lại từ vựng/cấu trúc mới vào vở để học thì mới thực sự giỏi lên.<br>
+                Làm cho xong mà không đọc giải thích hay đọc qua loa không ghi chép thì chỉ tốn thời gian vô ích!
+            </div>
+            <div class="scroll-tip">* Kéo tới đâu, làm tới đó! *</div>
+        </div>
+
+        <div id="quiz-wrapper">
+            <!-- JavaScript tự động sinh và sắp xếp xáo trộn nội dung tại đây -->
+        </div>
+
+        <div class="submit-container">
+            <button class="btn-submit" id="btn-submit-all" onclick="submitQuiz()">🎉 NỘP BÀI 🎉</button>
+        </div>
+    </div>
+
+    <!-- Popup Kết quả tổng kết dạng Gamification -->
+    <div class="popup-overlay" id="result-popup">
+        <div class="popup-card">
+            <div class="popup-title">✨ Kết Quả Làm Bài ✨</div>
+            <div class="popup-score" id="popup-score-text">0/0</div>
+            <div class="popup-feedback" id="popup-feedback-text">Lời nhận xét động viên...</div>
+            <button class="btn-close-popup" onclick="closePopup()">Đóng lại và ôn tập</button>
+        </div>
+    </div>
+
+    <script>
+        // Hệ thống tạo âm thanh tự động bằng Web Audio API không cần nạp link bên ngoài
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) audioCtx = new AudioContext();
+        }
+
+        function playSound(type) {
+            try {
+                initAudio();
+                if (!audioCtx) return;
+                
+                const now = audioCtx.currentTime;
+                if (type === 'correct') {
+                    // Âm thanh 'Ding' vui tươi trong trẻo
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, now); // C5
+                    osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
+                    osc.frequency.setValueAtTime(783.99, now + 0.2); // G5
+                    gain.gain.setValueAtTime(0.3, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.4);
+                } else if (type === 'wrong') {
+                    // Âm thanh 'Téo tèo tèo' hóm hỉnh
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(150, now);
+                    osc.frequency.linearRampToValueAtTime(80, now + 0.3);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.3);
+                }
+            } catch (e) {
+                console.log("Audio bận hoặc không khởi tạo được:", e);
+            }
+        }
+
+        // Dữ liệu câu hỏi gốc đầy đủ 100%, tích hợp phần giải thích siêu chi tiết
+        const quizData = [
+            {
+                id: "ex16_1",
+                exercise: "Exercise 16: Choose the word or phrase (A, B, C, or D) that best completes each of the following exchanges.",
+                question: "- Phong: “_____”<br>- Mi: This is where you can act and practise your interpretation skills with a group.",
+                options: [
+                    { key: "A", text: "Could you please tell me where the Drama Club is?" },
+                    { key: "B", text: "Let’s go to the Drama Club." },
+                    { key: "C", text: "Can you tell me more about the Drama Club, please?" },
+                    { key: "D", text: "This is the Drama Club, isn’t it?" }
+                ],
+                correct: "C",
+                explanation: `
+                    <p><strong>1. Phân tích ý nghĩa câu trả lời của Mi:</strong> "Đây là nơi bạn có thể diễn xuất và thực hành kỹ năng nhập vai giải thích/biểu diễn của mình với một nhóm." -> Mi đang giải thích rõ hơn về tính chất và các hoạt động bên trong của Câu lạc bộ Kịch nghệ (Drama Club).</p>
+                    <p><strong>2. Liệt kê và dịch nghĩa cả 4 đáp án giao tiếp:</strong></p>
+                    <ul>
+                        <li><strong>A. Could you please tell me where the Drama Club is?</strong>: Bạn có thể vui lòng chỉ cho tôi biết Câu lạc bộ Kịch nằm ở đâu không? (Hỏi vị trí/địa điểm).</li>
+                        <li><strong>B. Let’s go to the Drama Club.</strong>: Chúng ta hãy cùng đi đến Câu lạc bộ Kịch đi nào! (Lời rủ rê/đề nghị hành động).</li>
+                        <li><strong>C. Can you tell me more about the Drama Club, please?</strong>: Bạn có thể vui lòng kể/chia sẻ thêm thông tin về Câu lạc bộ Kịch cho tôi được không? (Hỏi chi tiết về tính chất của CLB).</li>
+                        <li><strong>D. This is the Drama Club, isn’t it?</strong>: Đây là Câu lạc bộ Kịch nghệ, có đúng không nhỉ? (Câu hỏi đuôi để xác nhận thông tin).</li>
+                    </ul>
+                    <p><strong>3. Tại sao chọn C?</strong> Vì câu hỏi ở đáp án C yêu cầu cung cấp thêm thông tin chi tiết về câu lạc bộ ("tell me more about..."), khớp hoàn toàn với câu trả lời mang tính mô tả chức năng của Mi.</p>
+                    <p><strong>4. Tại sao các đáp án khác sai?</strong> A sai vì Mi không chỉ vị trí địa lý. B sai vì Mi không trả lời cho một lời mời đi lại. D sai vì Mi đang giảng giải nội dung chứ không phải xác nhận đúng hay sai.</p>
+                `
+            },
+            {
+                id: "ex16_2",
+                exercise: "Exercise 16: Choose the word or phrase (A, B, C, or D) that best completes each of the following exchanges.",
+                question: "- Ann: “_____”<br>- Tom: To connect with my friends, post images and share interesting posts.",
+                options: [
+                    { key: "A", text: "What do you use Facebook for?" },
+                    { key: "B", text: "How often do you connect with your friends?" },
+                    { key: "C", text: "Have you ever posted pictures on Facebook?" },
+                    { key: "D", text: "Would you like to share these posts?" }
+                ],
+                correct: "A",
+                explanation: `
+                    <p><strong>1. Phân tích ý nghĩa câu trả lời của Tom:</strong> "Để kết nối với bạn bè của tớ, đăng tải các hình ảnh và chia sẻ những bài viết thú vị." -> Cấu trúc bắt đầu bằng "To + động từ nguyên mẫu" chỉ mục đích làm một việc gì đó.</p>
+                    <p><strong>2. Liệt kê và dịch nghĩa cả 4 đáp án:</strong></p>
+                    <ul>
+                        <li><strong>A. What do you use Facebook for?</strong>: Cậu dùng Facebook để làm cái gì thế? (Hỏi về mục đích sử dụng, cấu trúc: What... use something for?).</li>
+                        <li><strong>B. How often do you connect with your friends?</strong>: Cậu có thường xuyên kết nối với bạn bè của mình không? (Hỏi tần suất).</li>
+                        <li><strong>C. Have you ever posted pictures on Facebook?</strong>: Cậu đã bao giờ đăng ảnh lên Facebook chưa nhỉ? (Hỏi về trải nghiệm).</li>
+                        <li><strong>D. Would you like to share these posts?</strong>: Cậu có muốn chia sẻ những bài viết này không? (Lời mời/đề nghị).</li>
+                    </ul>
+                    <p><strong>3. Tại sao chọn A?</strong> Câu hỏi mục đích "What... for?" (Để làm gì?) luôn nhận câu trả lời dạng "To + Verb" (Để làm...). Hành động kết nối, đăng ảnh, chia sẻ là câu trả lời rõ ràng cho công dụng của Facebook.</p>
+                    <p><strong>4. Tại sao các đáp án khác sai?</strong> B sai vì nếu hỏi tần suất phải trả lời bằng "Every day/Often...". C sai vì phải trả lời bằng "Yes, I have/No, I haven't". D sai vì đây là câu hỏi Yes/No.</p>
+                `
+            },
+            {
+                id: "ex16_3",
+                exercise: "Exercise 16: Choose the word or phrase (A, B, C, or D) that best completes each of the following exchanges.",
+                question: "- Tim: Why do you use Instagram so often?<br>- Sam: “_____”",
+                options: [
+                    { key: "A", text: "Almost every day." },
+                    { key: "B", text: "Because I log on to it daily." },
+                    { key: "C", text: "Both teenagers and adults use it nowadays." },
+                    { key: "D", text: "Because it’s really fun, and easy to browse." }
+                ],
+                correct: "D",
+                explanation: `
+                    <p><strong>1. Phân tích ý nghĩa câu hỏi của Tim:</strong> "Tại sao (Why) cậu lại sử dụng mạng xã hội Instagram thường xuyên như thế?" -> Từ khóa hỏi là "Why", câu trả lời cần nêu lên nguyên nhân, lý do thích hoặc cần dùng.</p>
+                    <p><strong>2. Liệt kê và dịch nghĩa cả 4 đáp án:</strong></p>
+                    <ul>
+                        <li><strong>A. Almost every day.</strong>: Hầu như là mỗi ngày luôn á. (Hỏi tần suất "How often" mới phù hợp).</li>
+                        <li><strong>B. Because I log on to it daily.</strong>: Bởi vì tớ đăng nhập vào nó hàng ngày. (Bị lặp ý và vô lý, đăng nhập hàng ngày chỉ là hành động tương đương chứ không giải thích lý do thích thú).</li>
+                        <li><strong>C. Both teenagers and adults use it nowadays.</strong>: Cả thanh thiếu niên lẫn người lớn ngày nay đều sử dụng nó. (Mô tả xu hướng chung, không trả lời cho cá nhân Sam).</li>
+                        <li><strong>D. Because it’s really fun, and easy to browse.</strong>: Bởi vì nó thực sự rất vui/thú vị và lại còn dễ dàng lướt xem tin tức nữa. (Đưa ra lý do cá nhân thích hợp).</li>
+                    </ul>
+                    <p><strong>3. Tại sao chọn D?</strong> Đáp án chứa mệnh đề chỉ nguyên nhân "Because" đi kèm các lý do tích cực để giải thích thỏa đáng tại sao lại dùng thường xuyên: vui (fun) và dễ lướt (easy to browse).</p>
+                    <p><strong>4. Tại sao các đáp án khác sai?</strong> A sai dạng câu hỏi. B là lỗi lập luận luẩn quẩn (Dùng thường xuyên vì ngày nào cũng đăng nhập). C sai đối tượng hướng đến.</p>
+                `
+            },
+            {
+                id: "ex16_4",
+                exercise: "Exercise 16: Choose the word or phrase (A, B, C, or D) that best completes each of the following exchanges.",
+                question: "- Jack: “_____”<br>- Alice: At 8 a.m. every day.",
+                options: [
+                    { key: "A", text: "What time do they open and close the school library?" },
+                    { key: "B", text: "Could you tell me what time our school library is open?" },
+                    { key: "C", text: "Can you tell me where I can borrow books?" },
+                    { key: "D", text: "Should we meet at the school library after school?" }
+                ],
+                correct: "B",
+                explanation: `
+                    <p><strong>1. Phân tích ý nghĩa câu trả lời của Alice:</strong> "Vào lúc 8 giờ sáng mỗi ngày." -> Đây là mốc thời gian cụ thể diễn ra một sự kiện hoặc trạng thái bắt đầu mở cửa.</p>
+                    <p><strong>2. Liệt kê và dịch nghĩa cả 4 đáp án:</strong></p>
+                    <ul>
+                        <li><strong>A. What time do they open and close the school library?</strong>: Họ mở cửa và đóng cửa thư viện trường lúc mấy giờ? (Sai vì câu trả lời của Alice chỉ có 1 mốc giờ sáng, không có giờ đóng cửa).</li>
+                        <li><strong>B. Could you tell me what time our school library is open?</strong>: Bạn có thể cho mình biết thư viện trường ta mở cửa vào lúc mấy giờ được không? (Hỏi giờ mở cửa lịch sự).</li>
+                        <li><strong>C. Can you tell me where I can borrow books?</strong>: Bạn có thể chỉ cho mình nơi nào để mượn sách không? (Hỏi địa điểm "where").</li>
+                        <li><strong>D. Should we meet at the school library after school?</strong>: Chúng mình có nên gặp nhau ở thư viện sau giờ học không? (Lời gợi ý, cần trả lời Yes/No).</li>
+                    </ul>
+                    <p><strong>3. Tại sao chọn B?</strong> Đáp án B hỏi về thời điểm mở cửa ("what time... is open"), tương ứng chuẩn xác với câu trả lời độc nhất "At 8 a.m. every day" của Alice.</p>
+                    <p><strong>4. Tại sao các đáp án khác sai?</strong> A dư thừa hỏi giờ đóng cửa. C sai từ để hỏi. D sai thể loại câu hỏi.</p>
+                `
+            },
+            {
+                id: "ex16_5",
+                exercise: "Exercise 16: Choose the word or phrase (A, B, C, or D) that best completes each of the following exchanges.",
+                question: "- Lan: “_____”<br>- Phuong: Daily.",
+                options: [
+                    { key: "A", text: "Do you usually use Facebook Messenger every day?" },
+                    { key: "B", text: "How many times a day do you use Facebook Messenger?" },
+                    { key: "C", text: "Can you tell me more about Facebook Messenger?" },
+                    { key: "D", text: "How often do you use Facebook Messenger?" }
+                ],
+                correct: "D",
+                explanation: `
+                    <p><strong>1. Phân tích ý nghĩa câu trả lời của Phuong:</strong> "Daily" (có nghĩa là hàng ngày, thường nhật) -> Từ này chỉ tần suất lặp đi lặp lại của một hành động.</p>
+                    <p><strong>2. Liệt kê và dịch nghĩa cả 4 đáp án:</strong></p>
+                    <ul>
+                        <li><strong>A. Do you usually use Facebook Messenger every day?</strong>: Bạn có thường dùng Facebook Messenger mỗi ngày không? (Câu hỏi Có/Không).</li>
+                        <li><strong>B. How many times a day do you use Facebook Messenger?</strong>: Bạn dùng Facebook Messenger bao nhiêu lần một ngày? (Cần trả lời bằng số lần cụ thể: 3 times, 5 times...).</li>
+                        <li><strong>C. Can you tell me more about Facebook Messenger?</strong>: Bạn kể thêm thông tin về Facebook Messenger giùm mình với? (Cần lời mô tả).</li>
+                        <li><strong>D. How often do you use Facebook Messenger?</strong>: Bạn có thường xuyên sử dụng ứng dụng Facebook Messenger không? (Hỏi mức độ thường xuyên).</li>
+                    </ul>
+                    <p><strong>3. Tại sao chọn D?</strong> Cấu trúc hỏi tần suất "How often" nhận các trạng từ chỉ mức độ lặp lại như: always, daily, weekly, once a week... Do đó "Daily" là mảnh ghép hoàn hảo cho D.</p>
+                    <p><strong>4. Tại sao các đáp án khác sai?</strong> A là câu hỏi Yes/No không trả lời lửng lơ như vậy. B hỏi số lần cụ thể. C sai bản chất câu hỏi.</p>
+                `
+            },
+            {
+                id: "ex17_1",
+                exercise: "Exercise 17: Choose the correct answer (A, B, C, or D) to arrange the following sentences into a meaningful conversation.",
+                question: "Sắp xếp các câu sau thành một đoạn hội thoại có nghĩa:<br>a. Brian: Yeah, I do! I like to check out new games and music sites.<br>b. Ally: Cool! I usually look for school club updates or interesting articles.<br>c. Ally: Hey Brian, do you often browse websites for fun?",
+                options: [
+                    { key: "A", text: "a-b-c" },
+                    { key: "B", text: "c-a-b" },
+                    { key: "C", text: "b-a-c" },
+                    { key: "D", text: "a-c-b" }
+                ],
+                correct: "B",
+                explanation: `
+                    <p><strong>1. Dịch nghĩa từng câu thoại lẻ:</strong></p>
+                    <ul>
+                        <li><strong>a. Brian</strong>: Ừ, tớ có chứ! Tớ thích vô xem mấy trò chơi mới với lại các trang web âm nhạc.</li>
+                        <li><strong>b. Ally</strong>: Tuyệt thế! Tớ thì lại thường tìm kiếm cập nhật từ các câu lạc bộ trường học hoặc mấy bài báo thú vị.</li>
+                        <li><strong>c. Ally</strong>: Này Brian, cậu có hay lướt web giải trí không thế?</li>
+                    </ul>
+                    <p><strong>2. Phân tích logic sắp xếp:</strong></p>
+                    <ul>
+                        <li>Câu (c) phải đứng đầu vì đây là câu mở màn khơi gợi chủ đề, có tiếng gọi chào "Hey Brian" kèm câu hỏi mở đầu "do you often browse...?".</li>
+                        <li>Câu (a) theo sau ngay lập tức vì Brian phải trả lời trực tiếp cho câu hỏi Có/Không của Ally bằng từ "Yeah, I do!". Đồng thời nêu sở thích lướt web của mình.</li>
+                        <li>Câu (b) đứng cuối vì sau khi nghe Brian kể xong, Ally khen ngợi "Cool!" và chia sẻ ngược lại thói quen cá nhân của chính mình nhằm đối thoại qua lại.</li>
+                    </ul>
+                    <p><strong>3. Kết luận:</strong> Thứ tự đúng bắt buộc phải là <strong>c - a - b</strong>. Do đó chọn đáp án B.</p>
+                `
+            },
+            {
+                id: "ex17_2",
+                exercise: "Exercise 17: Choose the correct answer (A, B, C, or D) to arrange the following sentences into a meaningful conversation.",
+                question: "Sắp xếp các câu sau thành một đoạn hội thoại có nghĩa:<br>a. Brian: I understand. It's tough when your peers want you to do something you're not comfortable with.<br>b. Ally: Yeah, I wish it was easier to say no.<br>c. Ally: Sometimes I feel a lot of pressure from my friends to do things I don't want to.",
+                options: [
+                    { key: "A", text: "a-b-c" },
+                    { key: "B", text: "b-a-c" },
+                    { key: "C", text: "c-a-b" },
+                    { key: "D", text: "a-c-b" }
+                ],
+                correct: "C",
+                explanation: `
+                    <p><strong>1. Dịch nghĩa từng câu thoại lẻ:</strong></p>
+                    <ul>
+                        <li><strong>a. Brian</strong>: Tớ hiểu mà. Thật là khó khăn khi bạn bè đồng trang lứa cứ muốn cậu làm điều gì đó mà cậu chẳng thấy thoải mái chút nào.</li>
+                        <li><strong>b. Ally</strong>: Đúng vậy, tớ ước gì việc từ chối nói 'Không' trở nên dễ dàng hơn.</li>
+                        <li><strong>c. Ally</strong>: Đôi khi tớ cảm thấy áp lực nặng nề từ bạn bè khi bắt phải làm những việc tớ không hề mong muốn.</li>
+                    </ul>
+                    <p><strong>2. Phân tích logic mạch tư duy hội thoại:</strong></p>
+                    <ul>
+                        <li>Câu (c) đặt lên đầu tiên để Ally tâm sự và nêu lên tình trạng bất ổn gặp phải (áp lực bạn bè - peer pressure).</li>
+                        <li>Câu (a) tiếp diễn mạch chuyện, khi Brian đóng vai người lắng nghe thấu hiểu, đồng cảm: "I understand. It's tough when...". Cụm "your peers" trong lời Brian làm rõ nghĩa cho từ "my friends" trong lời của Ally trước đó.</li>
+                        <li>Câu (b) kết thúc cuộc hội thoại ngắn bằng việc Ally đồng thuận "Yeah" với ý kiến của Brian và đưa ra lời ước ao giá như mình biết từ chối bản lĩnh hơn.</li>
+                    </ul>
+                    <p><strong>3. Kết luận:</strong> Trật tự logic xuôi dòng suy nghĩ là <strong>c - a - b</strong>. Chọn đáp án C.</p>
+                `
+            },
+            {
+                id: "ex17_3",
+                exercise: "Exercise 17: Choose the correct answer (A, B, C, or D) to arrange the following sentences into a meaningful conversation.",
+                question: "Sắp xếp các câu sau thành một đoạn hội thoại có nghĩa:<br>a. Brian: Yes, lots! It's a very enjoyable club. You should come and see.<br>b. Ally: Hey Brian, I heard you joined the arts and crafts club. How is it?<br>c. Ally: Maybe I will! It sounds like a good way to relax.<br>d. Brian: Oh, it's great! We make so many cool things, like bracelets and paintings.<br>e. Ally: That sounds really fun! Are there many other teenagers there?",
+                options: [
+                    { key: "A", text: "a-d-e-b-c" },
+                    { key: "B", text: "d-e-a-b-c" },
+                    { key: "C", text: "c-b-a-d-e" },
+                    { key: "D", text: "b-d-e-a-c" }
+                ],
+                correct: "D",
+                explanation: `
+                    <p><strong>1. Dịch nghĩa chi tiết từng câu thoại:</strong></p>
+                    <ul>
+                        <li><strong>a. Brian</strong>: Có chứ, đông lắm! Đó là một câu lạc bộ cực kỳ thú vị luôn. Cậu nên đến xem thử đi.</li>
+                        <li><strong>b. Ally</strong>: Này Brian, tớ nghe nói cậu mới tham gia câu lạc bộ thủ công mỹ nghệ hả. Nó thế nào rồi?</li>
+                        <li><strong>c. Ally</strong>: Chắc là tớ sẽ thử xem sao! Nghe có vẻ là một cách hay ho để giải tỏa căng thẳng đấy.</li>
+                        <li><strong>d. Brian</strong>: Ồ, tuyệt vời lắm! Tụi tớ làm được nhiều thứ siêu chất luôn, như là vòng tay với tranh vẽ này.</li>
+                        <li><strong>e. Ally</strong>: Nghe vui thật sự luôn á! Mà ở đó có nhiều bạn thiếu niên khác tham gia không cậu?</li>
+                    </ul>
+                    <p><strong>2. Phân tích liên kết móc xích giữa các câu:</strong></p>
+                    <ul>
+                        <li>Câu (b) mở đầu bằng lời hỏi thăm làm quen và đặt vấn đề: "...How is it?" (Nó thế nào?).</li>
+                        <li>Câu (d) phản hồi trực tiếp cho câu b: "Oh, it's great! We make..." (Ồ, nó đỉnh lắm!...).</li>
+                        <li>Câu (e) dựa trên thông tin làm vòng tay và tranh để khen ngợi "That sounds really fun!" rồi tiện đà hỏi tiếp một câu hỏi phụ: "...Are there many other teenagers there?" (Có nhiều bạn trẻ ở đó không?).</li>
+                        <li>Câu (a) trả lời trực tiếp cho thắc mắc số lượng của câu e: "Yes, lots!" (Có chứ, nhiều lắm!). Cuối câu a, Brian đưa ra lời mời gọi "You should come and see" (Cậu nên đến coi thử).</li>
+                        <li>Câu (c) hồi đáp lại lời mời của Brian: "Maybe I will!" (Chắc tớ sẽ tới đó!). Câu này khép lại đoạn trò chuyện vô cùng tự nhiên.</li>
+                    </ul>
+                    <p><strong>3. Kết luận:</strong> Chuỗi xâu chuỗi hoàn hảo là <strong>b - d - e - a - c</strong>. Chọn ngay đáp án D.</p>
+                `
+            }
+        ];
+
+        // Hàm xáo trộn mảng ngẫu nhiên (Fisher-Yates Shuffle) giúp tăng tính khách quan khi làm bài
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Tạo trạng thái lưu trữ bài làm của học sinh
+        const userAnswers = {};
+
+        // Hiển thị nội dung bài thi ra giao diện
+        function renderQuiz() {
+            const wrapper = document.getElementById('quiz-wrapper');
+            let currentExercise = "";
+            let htmlContent = "";
+
+            quizData.forEach((q, index) => {
+                // Nếu là một nhóm bài tập mới, xuất tiêu đề nhóm bài đó
+                if (q.exercise !== currentExercise) {
+                    currentExercise = q.exercise;
+                    htmlContent += `<div class="exercise-title">${currentExercise}</div>`;
+                }
+
+                // Xáo trộn ngẫu nhiên thứ tự các đáp án lựa chọn A, B, C, D
+                const shuffledOptions = shuffleArray([...q.options]);
+
+                htmlContent += `
+                    <div class="question-card" id="card-${q.id}">
+                        <div class="question-text"><strong>Câu ${index + 1}:</strong> ${q.question}</div>
+                        <div class="options-grid">
+                `;
+
+                shuffledOptions.forEach(opt => {
+                    htmlContent += `
+                        <button class="option-btn" 
+                                id="btn-${q.id}-${opt.key}" 
+                                onclick="selectOption('${q.id}', '${opt.key}', '${q.correct}')">
+                            ${opt.key}. ${opt.text}
+                        </button>
+                    `;
+                });
+
+                htmlContent += `
+                        </div>
+                        <div class="explanation-box" id="explain-${q.id}">
+                            <h4>💡 Giải thích chi tiết từ Ms Lê Hằng:</h4>
+                            <div class="explanation-content">${q.explanation}</div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            wrapper.innerHTML = htmlContent;
+        }
+
+        // Xử lý sự kiện bấm chọn đáp án
+        function selectOption(questionId, selectedKey, correctKey) {
+            // Nếu câu hỏi này đã được bấm chọn trước đó rồi thì khóa lại, không cho bấm đổi đáp án
+            if (userAnswers[questionId]) return;
+
+            userAnswers[questionId] = selectedKey;
+            
+            const card = document.getElementById(`card-${questionId}`);
+            const selectedBtn = document.getElementById(`btn-${questionId}-${selectedKey}`);
+            const correctBtn = document.getElementById(`btn-${questionId}-${correctKey}`);
+            
+            // Tìm và vô hiệu hóa tất cả các nút cùng câu hỏi để tránh bấm loạn
+            const allButtons = card.querySelectorAll('.option-btn');
+            allButtons.forEach(btn => btn.classList.add('disabled'));
+
+            if (selectedKey === correctKey) {
+                // Chọn đúng: Hiện màu xanh, nổ pháo giấy, kêu Ding
+                selectedBtn.classList.add('correct');
+                playSound('correct');
+                triggerConfetti();
+            } else {
+                // Chọn sai: Hiện nút chọn màu đỏ, làm rung lắc thẻ bài, hiện viền xanh cho đáp án đúng chuẩn, kêu Tèo teo
+                selectedBtn.classList.add('wrong');
+                correctBtn.classList.add('correct'); // Show đáp án đúng cho học sinh học luôn
+                card.classList.add('shake');
+                playSound('wrong');
+                // Hết rung lắc thì xóa class để có thể kích hoạt lại nếu cần
+                setTimeout(() => card.classList.remove('shake'), 500);
+            }
+
+            // Lập tức hiển thị khung giải thích siêu chi tiết ngay sau khi tương tác xong câu đó
+            const explainBox = document.getElementById(`explain-${questionId}`);
+            if (explainBox) {
+                explainBox.style.display = 'block';
+            }
+        }
+
+        // Hàm tổng kết điểm số khi ấn nút "Nộp bài" cuối trang
+        function submitQuiz() {
+            const totalQuestions = quizData.length;
+            let correctCount = 0;
+
+            quizData.forEach(q => {
+                if (userAnswers[q.id] && userAnswers[q.id] === q.correct) {
+                    correctCount++;
+                }
+            });
+
+            const scorePercent = (correctCount / totalQuestions) * 100;
+            let feedback = "";
+
+            // Áp dụng thuật toán tính điểm và đưa ra nhận xét động viên cá nhân hóa từ cô Lê Hằng
+            if (scorePercent < 50) {
+                feedback = "Điểm lần này chưa cao lắm, con cố gắng đọc kĩ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau!";
+            } else if (scorePercent >= 60 && scorePercent <= 80) {
+                feedback = "Con đã có tiến bộ khá ổn rồi, con cố gắng đọc kĩ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau!";
+            } else if (scorePercent >= 90) {
+                feedback = "Làm tốt lắm, con cố gắng ring điểm 10 ở lần sau nha!";
+            } else {
+                // Dự phòng mức điểm 50-60% hoặc các mức rìa khác
+                feedback = "Con đã rất cố gắng rồi! Hãy đọc lại phần giải thích chi tiết bên dưới để lấp đầy lỗ hổng kiến thức con nhé!";
+            }
+
+            // Hiển thị dữ liệu lên popup
+            document.getElementById('popup-score-text').innerText = `${correctCount} / ${totalQuestions}`;
+            document.getElementById('popup-feedback-text').innerText = feedback;
+            document.getElementById('result-popup').classList.add('active');
+
+            if (scorePercent >= 70) {
+                // Nếu điểm cao, thưởng thêm hiệu ứng pháo giấy liên hồi trên toàn màn hình
+                for(let i=0; i<3; i++) {
+                    setTimeout(triggerConfetti, i * 400);
+                }
+            }
+        }
+
+        function closePopup() {
+            document.getElementById('result-popup').classList.remove('active');
+        }
+
+        // Thuật toán vẽ pháo giấy kỹ thuật số tự thân (Confetti Effect) dùng HTML5 Canvas
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let confettiPieces = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function triggerConfetti() {
+            const colors = ['#FF1493', '#00FFFF', '#FFD700', '#00FF00', '#FF4500', '#9400D3'];
+            for (let i = 0; i < 60; i++) {
+                confettiPieces.push({
+                    x: Math.random() * canvas.width,
+                    y: -20,
+                    size: Math.random() * 8 + 5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speedX: Math.random() * 6 - 3,
+                    speedY: Math.random() * 5 + 4,
+                    rotation: Math.random() * 360,
+                    rotationSpeed: Math.random() * 10 - 5
+                });
+            }
+        }
+
+        function updateAndRenderConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            confettiPieces.forEach((p, idx) => {
+                p.x += p.speedX;
+                p.y += p.speedY;
+                p.rotation += p.rotationSpeed;
+
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate((p.rotation * Math.PI) / 180);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+                ctx.restore();
+
+                // Loại bỏ mảnh rớt khỏi màn hình để giải phóng bộ nhớ RAM
+                if (p.y > canvas.height) {
+                    confettiPieces.splice(idx, 1);
+                }
+            });
+
+            requestAnimationFrame(updateAndRenderConfetti);
+        }
+        updateAndRenderConfetti();
+
+        // Khởi tạo chạy ứng dụng ngay khi trình duyệt nạp xong cấu trúc trang
+        window.onload = () => {
+            renderQuiz();
+        };
+    </script>
+</body>
+</html>
